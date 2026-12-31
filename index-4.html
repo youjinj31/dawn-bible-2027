@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2027 Dawn Bible Journey · 2027 새벽 통독 여정</title>
+<meta name="description" content="2027 365-day Bible reading plan — English (@DailyDawnBible) & Korean (@DawnBibleKR). No server, no login, no data collected; check marks stay only in your browser.">
+<meta name="theme-color" content="#12100d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%2312100d%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2719%27 fill=%27none%27 stroke=%27%23d4a96a%27 stroke-width=%275%27/%3E%3Cpath d=%27M32 20v12l8 5%27 fill=%27none%27 stroke=%27%23d4a96a%27 stroke-width=%274%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #12100d;
+  --surface: #1b1713;
+  --surface-2: #241e18;
+  --line: #332a21;
+  --ink: #f3e9d6;
+  --ink-muted: #b8a890;
+  --gold: #d4a96a;
+  --gold-soft: rgba(212, 169, 106, 0.16);
+  --olive: #7ea172;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.5;
+  min-height: 100%;
+}
+body {
+  background-image:
+    radial-gradient(circle at 50% -10%, rgba(212, 169, 106, 0.18), transparent 55%),
+    radial-gradient(circle at 8% 100%, rgba(126, 161, 114, 0.10), transparent 46%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(28px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));
+}
+.serif { font-family: "Hahmlet", "Nanum Myeongjo", Georgia, "Times New Roman", serif; }
+main {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.hero {
+  background: linear-gradient(155deg, #211b15 0%, #17130f 100%);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 28px 22px 24px;
+  text-align: center;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.38);
+}
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+}
+.hero h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.hero h1.alt {
+  margin-top: 4px;
+  font-size: 21px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+.hero p.sub {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+  word-break: keep-all;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 84px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: #18130c;
+  text-decoration: none;
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+.choice:active { transform: scale(0.985); filter: brightness(0.96); }
+.choice .txt { text-align: left; min-width: 0; }
+.choice .label { display: block; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+.choice .meta { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 600; opacity: 0.78; }
+.choice .arrow { font-size: 24px; flex-shrink: 0; }
+
+.choice.secondary {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.choice.secondary .label { color: var(--gold); }
+.choice.secondary .meta { color: var(--ink-muted); opacity: 1; }
+
+.note {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 16px 18px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.note p { margin: 0; }
+.note strong { color: var(--ink); font-weight: 600; }
+.note .en { padding-top: 8px; border-top: 1px solid var(--line); }
+
+.save-guide {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 14px 16px;
+}
+.save-guide summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+}
+.save-guide summary::-webkit-details-marker { display: none; }
+.save-guide ol {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.save-guide strong { color: var(--ink); }
+.save-guide .en-tip {
+  margin: 10px 0 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+footer a { color: var(--gold); text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <p class="eyebrow">Daily Dawn Bible · 2027</p>
+    <h1 class="serif" lang="en">2027 Dawn Bible Journey</h1>
+    <h1 class="serif alt" lang="ko">2027 새벽 통독 여정</h1>
+    <p class="sub" lang="en">3–4 chapters a day, the whole Bible in 365 days. Tap any day to track your reading.</p>
+    <p class="sub" lang="ko" style="margin-top:6px;font-size:13px;">하루 3–4장, 365일이면 성경 전체를 한 번. 날짜를 누르면 오늘 읽은 곳에 표시가 남습니다.</p>
+  </section>
+
+  <nav class="choices" aria-label="Choose language / 언어 선택">
+    <a class="choice" href="en.html" lang="en">
+      <span class="txt">
+        <span class="label serif">Start in English</span>
+        <span class="meta">KJV · @DailyDawnBible · 365 days</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="choice secondary" href="ko.html" lang="ko">
+      <span class="txt">
+        <span class="label serif">한국어로 시작</span>
+        <span class="meta">개역한글 · @DawnBibleKR · 365일</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </nav>
+
+  <details class="save-guide" open>
+    <summary>
+      <span lang="en">📲 Save as an app (3 quick taps)</span>
+      <span lang="ko">홈 화면에 저장</span>
+    </summary>
+    <ol lang="en">
+      <li>Tap <strong>⋮</strong> (top right)</li>
+      <li>Tap <strong>Open in Safari</strong> <span>(Android: Chrome)</span></li>
+      <li>Tap <strong>Share (□↑) → Add to Home Screen</strong></li>
+    </ol>
+    <p class="en-tip" lang="ko"><strong>유튜브 앱에서 열렸다면:</strong> 오른쪽 위 <strong>⋮</strong> → <strong>Safari로 열기</strong>(안드로이드: Chrome) → <strong>공유(□↑) → 홈 화면에 추가</strong></p>
+  </details>
+
+  <section class="note" aria-label="Privacy notice / 개인정보 안내">
+    <p lang="en"><strong>No account, no login, no server.</strong> Nothing is collected, and your reading check marks are stored only in your own browser.</p>
+    <p class="en" lang="ko"><strong>계정도, 로그인도, 서버도 없습니다.</strong> 어떤 개인정보도 수집하지 않으며, 눌러서 표시한 통독 체크는 오직 보시는 분의 브라우저에만 저장됩니다.</p>
+  </section>
+
+  <footer>
+    <div>Daily 04:00 KST · <a href="https://www.youtube.com/@DailyDawnBible" target="_blank" rel="noopener">@DailyDawnBible</a> · <a href="https://www.youtube.com/@DawnBibleKR" target="_blank" rel="noopener">@DawnBibleKR</a></div>
+  </footer>
+</main>
+</body>
+</html>
