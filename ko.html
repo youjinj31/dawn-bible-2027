@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2027 새벽 통독 여정 · @DawnBibleKR</title>
+<meta name="description" content="2027년 성경 1년 1독 통독표 — 하루 3–4장, 365일 완독. 체크 표시는 내 브라우저에만 저장됩니다.">
+<meta name="theme-color" content="#12100d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%2312100d%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2719%27 fill=%27none%27 stroke=%27%23d4a96a%27 stroke-width=%275%27/%3E%3Cpath d=%27M32 20v12l8 5%27 fill=%27none%27 stroke=%27%23d4a96a%27 stroke-width=%274%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<style>
+/*
+  Three physical things this page could be:
+  1. A candlelit walnut sanctuary desk at dawn with brass day-markers and warm gold-leaf progress arc. (CHOSEN)
+  2. A folded linen wall calendar pinned with wooden pegs in sunlight.
+  3. An illuminated leather-bound pocket breviary with silk bookmark ribbons.
+
+  Chosen: Candlelit walnut desk at dawn — deep espresso-slate ground (#12100d),
+  warm parchment ink (#f3e9d6), antique brass accent (#d4a96a), soft dawn olive (#7ea172).
+  Matches Daily Dawn Bible's nocturnal prayer-and-oil-painting mood with quiet warmth and crisp contrast.
+*/
+:root {
+  --bg: #12100d;
+  --surface: #1b1713;
+  --surface-2: #241e18;
+  --line: #332a21;
+  --ink: #f3e9d6;
+  --ink-muted: #b8a890;
+  --gold: #d4a96a;
+  --gold-soft: rgba(212, 169, 106, 0.16);
+  --done: #6f9465;
+  --done-bg: rgba(111, 148, 101, 0.22);
+  --done-border: #82aa76;
+  --miss-border: #a56e4c;
+  --danger: #c96f5b;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.45;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 50% -8%, rgba(212, 169, 106, 0.14), transparent 52%),
+    radial-gradient(circle at 10% 100%, rgba(111, 148, 101, 0.08), transparent 45%);
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom));
+}
+
+.wrap {
+  max-width: 840px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Header */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 4px 2px 2px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-family: "Hahmlet", serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.brand p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.today-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 14px;
+  min-height: 44px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.today-btn:active { transform: scale(0.96); background: var(--surface-2); }
+
+/* Hero sanctuary block */
+.hero {
+  background: linear-gradient(155deg, #211b15 0%, #17130f 100%);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  align-items: center;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 560px) {
+  .hero { grid-template-columns: 1fr; }
+  .ring-wrap { justify-self: center; }
+}
+
+.hero-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.hero-passage {
+  font-family: "Hahmlet", serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 0;
+  word-break: keep-all;
+}
+
+.hero-en {
+  font-family: "Hahmlet", serif;
+  font-size: 14px;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.check-primary {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 12px 22px;
+  border-radius: 14px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: #18130c;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  width: 100%;
+  max-width: 280px;
+}
+
+.check-primary:active { transform: scale(0.97); }
+
+.check-primary.is-done {
+  background: var(--done-bg);
+  border-color: var(--done-border);
+  color: #dcefd6;
+}
+
+/* Progress ring */
+.ring-wrap {
+  position: relative;
+  width: 136px;
+  height: 136px;
+  flex-shrink: 0;
+}
+
+.ring-wrap svg { width: 136px; height: 136px; transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: #2b231b; stroke-width: 10; }
+.ring-fg {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.ring-pct {
+  font-family: "Hahmlet", serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.ring-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Stats strip */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  text-align: center;
+}
+
+.stat-val {
+  font-family: "Hahmlet", serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.stat-val span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-left: 2px;
+}
+
+.stat-lbl {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Channel links */
+.channels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ch-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  min-height: 48px;
+  justify-content: center;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.ch-link:active { transform: scale(0.98); background: var(--surface-2); }
+.ch-link strong { font-size: 14px; color: var(--gold); }
+.ch-link span { font-size: 12px; color: var(--ink-muted); }
+
+/* Month selector */
+.month-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.month-bar::-webkit-scrollbar { display: none; }
+
+.m-btn {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.m-btn.active {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+/* Filter row */
+.filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.month-heading {
+  font-family: "Hahmlet", serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.seg {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.seg button {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 12px;
+  min-height: 36px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.seg button.active {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+/* Day list */
+.day-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+}
+
+.day-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  min-height: 62px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.day-card:active { transform: scale(0.985); }
+
+.day-card.is-today {
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 1px rgba(212, 169, 106, 0.35);
+}
+
+.day-card.is-missed {
+  border-color: var(--miss-border);
+}
+
+.day-card.is-done {
+  background: var(--done-bg);
+  border-color: var(--done-border);
+}
+
+.stamp {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid #594b3b;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: transparent;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.day-card.is-done .stamp {
+  background: var(--done);
+  border-color: var(--done-border);
+  color: #10180e;
+  transform: scale(1.06);
+}
+
+.day-info { min-width: 0; flex: 1; }
+
+.day-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.day-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.day-card.is-done .day-num { color: #b7ddb0; }
+
+.day-date {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.day-passage {
+  margin-top: 2px;
+  font-family: "Hahmlet", serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.day-en {
+  font-size: 12px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.empty-msg {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 28px 14px;
+  color: var(--ink-muted);
+  font-size: 14px;
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+}
+
+/* Language switch */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.lang-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.lang-link:active { transform: scale(0.96); background: var(--surface-2); }
+
+/* Footer note */
+footer {
+  margin-top: 6px;
+  padding: 14px 4px 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>2027 새벽 통독 여정</h1>
+      <p>개역한글 · KJV — 하루 3–4장, 365일 완독</p>
+    </div>
+    <div class="header-actions">
+      <a class="lang-link" href="en.html" hreflang="en" lang="en">English</a>
+      <button class="today-btn" id="jumpTodayBtn" type="button">오늘로 이동</button>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="오늘의 통독">
+    <div class="hero-main">
+      <div class="hero-meta" id="heroMeta">Day 001 · 2027.01.01</div>
+      <h2 class="hero-passage" id="heroPassage">창세기 1–3장</h2>
+      <p class="hero-en" id="heroEn">Genesis 1–3</p>
+      <button class="check-primary" id="heroToggleBtn" type="button">오늘 통독 완료 표시</button>
+    </div>
+    <div class="ring-wrap" aria-label="전체 진행률">
+      <svg viewBox="0 0 136 136">
+        <circle class="ring-bg" cx="68" cy="68" r="56"></circle>
+        <circle class="ring-fg" id="ringFg" cx="68" cy="68" r="56" stroke-dasharray="351.86" stroke-dashoffset="351.86"></circle>
+      </svg>
+      <div class="ring-label">
+        <div class="ring-pct" id="ringPct">0%</div>
+        <div class="ring-sub" id="ringCount">0 / 365일</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="통독 통계">
+    <div class="stat">
+      <div class="stat-val" id="statDone">0<span>일</span></div>
+      <div class="stat-lbl">읽은 날</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val" id="statStreak">0<span>일</span></div>
+      <div class="stat-lbl">연속 통독</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val" id="statRemain">365<span>일</span></div>
+      <div class="stat-lbl">남은 날</div>
+    </div>
+  </section>
+
+  <section class="channels" aria-label="새벽 말씀 채널">
+    <a class="ch-link" href="https://www.youtube.com/@DawnBibleKR" target="_blank" rel="noopener">
+      <strong>한글 통독 (@DawnBibleKR)</strong>
+      <span>매일 새벽 04:00 KST · 개역한글</span>
+    </a>
+    <a class="ch-link" href="https://www.youtube.com/@DailyDawnBible" target="_blank" rel="noopener">
+      <strong>English (@DailyDawnBible)</strong>
+      <span>Daily 04:00 KST · KJV + Piano</span>
+    </a>
+  </section>
+
+  <nav class="month-bar" id="monthBar" aria-label="월 선택"></nav>
+
+  <div class="filter-row">
+    <h3 class="month-heading" id="monthHeading">1월 · 31일</h3>
+    <div class="seg" role="tablist" aria-label="필터">
+      <button type="button" data-filter="all" class="active">전체</button>
+      <button type="button" data-filter="todo">미완료</button>
+      <button type="button" data-filter="done">완료</button>
+    </div>
+  </div>
+
+  <main class="day-list" id="dayList" aria-label="일자별 통독 목록"></main>
+
+  <footer>
+    <div>누르면 이 브라우저에만 자동 저장됩니다. 밀린 날도 언제든 눌러 채울 수 있어요.</div>
+    <div>계정도 서버도 없이, 체크 표시는 오직 내 기기 브라우저에만 남습니다.</div>
+  </footer>
+</div>
+
+<script>
+(function() {
+  // 66 Bible books with exact chapter counts (total = 1,189 chapters)
+  const BOOKS = [
+    ["창세기","Genesis",50],["출애굽기","Exodus",40],["레위기","Leviticus",27],["민수기","Numbers",36],["신명기","Deuteronomy",34],
+    ["여호수아","Joshua",24],["사사기","Judges",21],["룻기","Ruth",4],["사무엘상","1 Samuel",31],["사무엘하","2 Samuel",24],
+    ["열왕기상","1 Kings",22],["열왕기하","2 Kings",25],["역대상","1 Chronicles",29],["역대하","2 Chronicles",36],["에스라","Ezra",10],
+    ["느헤미야","Nehemiah",13],["에스더","Esther",10],["욥기","Job",42],["시편","Psalms",150],["잠언","Proverbs",31],
+    ["전도서","Ecclesiastes",12],["아가","Song of Solomon",8],["이사야","Isaiah",66],["예레미야","Jeremiah",52],["예레미야애가","Lamentations",5],
+    ["에스겔","Ezekiel",48],["다니엘","Daniel",12],["호세아","Hosea",14],["요엘","Joel",3],["아모스","Amos",9],
+    ["오바댜","Obadiah",1],["요나","Jonah",4],["미가","Micah",7],["나훔","Nahum",3],["하박국","Habakkuk",3],
+    ["스바냐","Zephaniah",3],["학개","Haggai",2],["스가랴","Zechariah",14],["말라기","Malachi",4],
+    ["마태복음","Matthew",28],["마가복음","Mark",16],["누가복음","Luke",24],["요한복음","John",21],["사도행전","Acts",28],
+    ["로마서","Romans",16],["고린도전서","1 Corinthians",16],["고린도후서","2 Corinthians",13],["갈라디아서","Galatians",6],["에베소서","Ephesians",6],
+    ["빌립보서","Philippians",4],["골로새서","Colossians",4],["데살로니가전서","1 Thessalonians",5],["데살로니가후서","2 Thessalonians",3],["디모데전서","1 Timothy",6],
+    ["디모데후서","2 Timothy",4],["디도서","Titus",3],["빌레몬서","Philemon",1],["히브리서","Hebrews",13],["야고보서","James",5],
+    ["베드로전서","1 Peter",5],["베드로후서","2 Peter",3],["요한1서","1 John",5],["요한2서","2 John",1],["요한3서","3 John",1],
+    ["유다서","Jude",1],["요한계시록","Revelation",22]
+  ];
+
+  // Flatten 1,189 chapters
+  const ALL_CHAPTERS = [];
+  for (let b = 0; b < BOOKS.length; b++) {
+    const [ko, en, count] = BOOKS[b];
+    for (let c = 1; c <= count; c++) ALL_CHAPTERS.push({ ko, en, ch: c });
+  }
+  const TOTAL_CH = ALL_CHAPTERS.length; // 1189
+  const TOTAL_DAYS = 365;
+
+  function formatRange(list, lang) {
+    const groups = [];
+    for (const item of list) {
+      const name = item[lang];
+      const last = groups[groups.length - 1];
+      if (last && last.name === name) {
+        last.end = item.ch;
+      } else {
+        groups.push({ name, start: item.ch, end: item.ch });
+      }
+    }
+    return groups.map(g => {
+      const num = g.start === g.end ? `${g.start}` : `${g.start}–${g.end}`;
+      return lang === "ko" ? `${g.name} ${num}장` : `${g.name} ${num}`;
+    }).join(" · ");
+  }
+
+  // Build 365-day plan cleanly mapped to 2027-01-01 .. 2027-12-31
+  const START = new Date(2027, 0, 1);
+  const DAYS = [];
+  for (let d = 0; d < TOTAL_DAYS; d++) {
+    const sIdx = Math.floor((d * TOTAL_CH) / TOTAL_DAYS);
+    const eIdx = Math.floor(((d + 1) * TOTAL_CH) / TOTAL_DAYS);
+    const slice = ALL_CHAPTERS.slice(sIdx, eIdx);
+    const dt = new Date(START.getTime() + d * 86400000);
+    const y = dt.getFullYear();
+    const m = dt.getMonth() + 1;
+    const day = dt.getDate();
+    const pad3 = String(d + 1).padStart(3, "0");
+    const dateStr = `${y}.${String(m).padStart(2, "0")}.${String(day).padStart(2, "0")}`;
+    DAYS.push({
+      idx: d + 1,
+      key: `d_${pad3}`,
+      pad3,
+      month: m,
+      dateObj: dt,
+      dateStr,
+      ko: formatRange(slice, "ko"),
+      en: formatRange(slice, "en")
+    });
+  }
+
+  // Determine "today" index relative to 2027-01-01 .. 2027-12-31
+  function getTodayIdx() {
+    const now = new Date();
+    const todayLocal = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diff = Math.floor((todayLocal - START) / 86400000);
+    if (diff < 0) return { activeIdx: 1, realDiff: diff }; // before 2027
+    if (diff >= TOTAL_DAYS) return { activeIdx: TOTAL_DAYS, realDiff: diff };
+    return { activeIdx: diff + 1, realDiff: diff };
+  }
+
+  const { activeIdx: TODAY_IDX, realDiff: REAL_DIFF } = getTodayIdx();
+  const TODAY_MONTH = DAYS[TODAY_IDX - 1].month;
+
+  let currentMonth = Number(sessionStorage.getItem("view_month")) || TODAY_MONTH;
+  let currentFilter = sessionStorage.getItem("view_filter") || "all";
+
+  function isDone(dayKey) {
+    return localStorage.getItem(dayKey) === "1";
+  }
+
+  function setDone(dayKey, val) {
+    if (val) {
+      localStorage.setItem(dayKey, "1");
+    } else {
+      localStorage.removeItem(dayKey);
+    }
+  }
+
+  function computeStats() {
+    let doneCount = 0;
+    for (const d of DAYS) if (isDone(d.key)) doneCount++;
+    // Current streak ending at TODAY_IDX (or yesterday if today not yet done)
+    let streak = 0;
+    let cursor = TODAY_IDX;
+    if (REAL_DIFF >= 0 && !isDone(DAYS[cursor - 1].key)) cursor--;
+    while (cursor >= 1 && isDone(DAYS[cursor - 1].key)) {
+      streak++;
+      cursor--;
+    }
+    return { doneCount, streak, remain: TOTAL_DAYS - doneCount };
+  }
+
+  // Elements
+  const ringFg = document.getElementById("ringFg");
+  const ringPct = document.getElementById("ringPct");
+  const ringCount = document.getElementById("ringCount");
+  const statDone = document.getElementById("statDone");
+  const statStreak = document.getElementById("statStreak");
+  const statRemain = document.getElementById("statRemain");
+  const heroMeta = document.getElementById("heroMeta");
+  const heroPassage = document.getElementById("heroPassage");
+  const heroEn = document.getElementById("heroEn");
+  const heroToggleBtn = document.getElementById("heroToggleBtn");
+  const monthBar = document.getElementById("monthBar");
+  const monthHeading = document.getElementById("monthHeading");
+  const dayList = document.getElementById("dayList");
+  const jumpTodayBtn = document.getElementById("jumpTodayBtn");
+  const CIRC = 2 * Math.PI * 56; // 351.86
+
+  function renderHeroAndStats() {
+    const { doneCount, streak, remain } = computeStats();
+    const pct = Math.round((doneCount / TOTAL_DAYS) * 100);
+    ringFg.style.strokeDashoffset = String(CIRC * (1 - doneCount / TOTAL_DAYS));
+    ringPct.textContent = `${pct}%`;
+    ringCount.textContent = `${doneCount} / 365일`;
+    statDone.innerHTML = `${doneCount}<span>일</span>`;
+    statStreak.innerHTML = `${streak}<span>일</span>`;
+    statRemain.innerHTML = `${remain}<span>일</span>`;
+
+    const today = DAYS[TODAY_IDX - 1];
+    const doneToday = isDone(today.key);
+    const labelPrefix = REAL_DIFF < 0 ? "개시 예정" : (REAL_DIFF >= TOTAL_DAYS ? "완주" : "오늘");
+    heroMeta.textContent = `${labelPrefix} · Day ${today.pad3} · ${today.dateStr}`;
+    heroPassage.textContent = today.ko;
+    heroEn.textContent = today.en;
+    heroToggleBtn.classList.toggle("is-done", doneToday);
+    heroToggleBtn.textContent = doneToday ? "✓ 통독 완료 (누르면 취소)" : "오늘 통독 완료 표시";
+  }
+
+  function renderMonths() {
+    monthBar.innerHTML = "";
+    for (let m = 1; m <= 12; m++) {
+      const mDays = DAYS.filter(d => d.month === m);
+      const mDone = mDays.filter(d => isDone(d.key)).length;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "m-btn" + (m === currentMonth ? " active" : "");
+      btn.textContent = mDone > 0 ? `${m}월 (${mDone}/${mDays.length})` : `${m}월`;
+      btn.addEventListener("click", () => {
+        currentMonth = m;
+        sessionStorage.setItem("view_month", String(m));
+        renderMonths();
+        renderDays();
+      });
+      monthBar.appendChild(btn);
+    }
+  }
+
+  function renderDays() {
+    const mDays = DAYS.filter(d => d.month === currentMonth);
+    const mDoneCount = mDays.filter(d => isDone(d.key)).length;
+    monthHeading.textContent = `${currentMonth}월 · ${mDoneCount} / ${mDays.length}일 완료`;
+
+    const filtered = mDays.filter(d => {
+      if (currentFilter === "todo") return !isDone(d.key);
+      if (currentFilter === "done") return isDone(d.key);
+      return true;
+    });
+
+    dayList.innerHTML = "";
+    if (filtered.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty-msg";
+      empty.textContent = currentFilter === "done"
+        ? "이 달에 완료 표시된 날이 아직 없어요."
+        : "이 달의 모든 통독을 마쳤어요! 수고하셨습니다.";
+      dayList.appendChild(empty);
+      return;
+    }
+
+    for (const d of filtered) {
+      const done = isDone(d.key);
+      const isToday = d.idx === TODAY_IDX;
+      const isMissed = REAL_DIFF >= 0 && d.idx < TODAY_IDX && !done;
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "day-card"
+        + (done ? " is-done" : "")
+        + (isToday ? " is-today" : "")
+        + (isMissed ? " is-missed" : "");
+      card.innerHTML = `
+        <div class="stamp" aria-hidden="true">${done ? "✓" : ""}</div>
+        <div class="day-info">
+          <div class="day-top">
+            <span class="day-num">Day ${d.pad3}${isToday ? " · 오늘" : ""}</span>
+            <span class="day-date">${d.dateStr}</span>
+          </div>
+          <div class="day-passage">${d.ko}</div>
+          <div class="day-en">${d.en}</div>
+        </div>
+      `;
+      card.addEventListener("click", () => {
+        setDone(d.key, !isDone(d.key));
+        renderAll();
+      });
+      dayList.appendChild(card);
+    }
+  }
+
+  function renderAll() {
+    renderHeroAndStats();
+    renderMonths();
+    renderDays();
+  }
+
+  heroToggleBtn.addEventListener("click", () => {
+    const today = DAYS[TODAY_IDX - 1];
+    setDone(today.key, !isDone(today.key));
+    renderAll();
+  });
+
+  jumpTodayBtn.addEventListener("click", () => {
+    currentMonth = TODAY_MONTH;
+    currentFilter = "all";
+    sessionStorage.setItem("view_month", String(currentMonth));
+    sessionStorage.setItem("view_filter", "all");
+    document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+    renderAll();
+    const target = monthBar.children[TODAY_MONTH - 1];
+    if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  });
+
+  document.querySelectorAll(".seg button").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.filter === currentFilter);
+    btn.addEventListener("click", () => {
+      currentFilter = btn.dataset.filter;
+      sessionStorage.setItem("view_filter", currentFilter);
+      document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("active", b === btn));
+      renderDays();
+    });
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
